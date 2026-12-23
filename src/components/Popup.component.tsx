@@ -19,7 +19,6 @@ export default function Popup({
     solution,
     craftingTables,
     colorTables,
-    userId,
     recipes,
     items,
     options: { highContrast },
@@ -27,7 +26,6 @@ export default function Popup({
     gameDate,
   } = useGlobal();
   const [copyButtonText, setCopyButtonText] = useState("Copy");
-  console.log("highContrast", highContrast);
   const generateSummary = () => {
     let summaryString = `Minecraftle ${new Date(gameDate.getTime() - gameDate.getTimezoneOffset() * 1000 * 60).toISOString().slice(0, 10)} ${
       craftingTables.length
@@ -120,7 +118,7 @@ export default function Popup({
                             <MCButton onClick={() => handleCopy()}>
                               {copyButtonText}
                             </MCButton>
-                            <Link href={userId ? `/stats/${userId}` : ""}>
+                            <Link href="/stats">
                               <MCButton onClick={closeModal}>Stats</MCButton>
                             </Link>
                           </>

@@ -5,17 +5,15 @@ import LoadingSpinner from "@/components/LoadingSpinner.component";
 import MCButton from "@/components/MCButton.component";
 import Popup from "@/components/Popup.component";
 import { useGlobal } from "@/context/Global/context";
-import { trpc } from "@/utils/trpc";
+import { LOST, recordGame } from "@/utils/stats";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const router = useRouter();
   const { random } = router.query;
-  const { craftingTables, gameState, userId, resetGame, recipes, gameDate, items } = useGlobal();
+  const { craftingTables, gameState, resetGame, recipes, gameDate, items } = useGlobal();
   const [popupVisible, setPopupVisible] = useState(false);
-
-  const submitGame = trpc.game.submitGame.useMutation();
 
   const divRef = useRef<HTMLDivElement>(null);
 
@@ -36,15 +34,8 @@ export default function Home() {
     setPopupVisible(true);
 
     if (localStorage.getItem("lastGameDate") !== gameDate.toDateString() && !random) {
-      submitGame
-        .mutateAsync({
-          user_id: userId,
-          attempts: gameState === "won" ? craftingTables.length : 11,
-          date: gameDate.toISOString(), // TODO make this based on the start time
-        })
-        .then((res) => {
-          localStorage.setItem("lastGameDate", gameDate.toDateString());
-        });
+      recordGame(gameState === "won" ? craftingTables.length : LOST);
+      localStorage.setItem("lastGameDate", gameDate.toDateString());
     }
   }, [gameState]);
 

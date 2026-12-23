@@ -4,17 +4,17 @@
 
 @font-face {
   font-family: Minecraft-Regular;
-  src: url("/fonts/Minecraft-Regular.otf") format("opentype");
+  src: url("../../public/fonts/Minecraft-Regular.otf") format("opentype");
 }
 
 @font-face {
   font-family: Minecrafter;
-  src: url("/fonts/Minecrafter.ttf") format("truetype");
+  src: url("../../public/fonts/Minecrafter.ttf") format("truetype");
 }
 
 @font-face {
   font-family: Minecrafter-Cracked;
-  src: url("/fonts/Minecrafter-Cracked.ttf") format("truetype");
+  src: url("../../public/fonts/Minecrafter-Cracked.ttf") format("truetype");
 }
 
 :root {
@@ -38,7 +38,7 @@
 
 
 body {
-    background-image: url("/images/dirt-background.webp");
+    background-image: url("../../public/images/dirt-background.webp");
     margin: 1rem;
     font-family: Minecraft-Regular;
 }
@@ -53,7 +53,7 @@ body {
   color: var(--inv-background);
   text-decoration: none;
 
-  background: var(--button-background) url("/images/button-background.png")
+  background: var(--button-background) url("../../public/images/button-background.png")
     center / cover;
   image-rendering: pixelated;
   border: 2px solid black;

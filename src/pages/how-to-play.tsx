@@ -50,24 +50,24 @@ export default function HowToPlay() {
         <p>
           Built originally Flask, recently rebuilt with Next.js and React.
           <br />
-          Source code:{" "}
-          <a
-            href="https://github.com/pavo-etc/minecraftle"
-            className="text-blue-700"
-          >
-            GitHub
-          </a>
+          This is an unofficial copy, modified in December 2026 to run without a
+          server: statistics stay in your browser and there is no global
+          ranking.
         </p>
         <p>
-          Hosted by{" "}
-          <a href="https://zachmanson.com" className="text-blue-700">
-            Zach Manson
-          </a>
-          . If you are reading this please{" "}
-          <a href="mailto:zachpmanson@gmail.com" className="text-blue-700">
-            email me
+          Source code of this version:{" "}
+          <a href="https://github.com/Gabu-debug/minecraftle" className="text-blue-700">
+            GitHub
           </a>{" "}
-          and tell me how you found the site since I haven&apos;t a clue.
+          (AGPL-3.0). Original project:{" "}
+          <a href="https://github.com/zachpmanson/minecraftle" className="text-blue-700">
+            zachpmanson/minecraftle
+          </a>
+          .
+        </p>
+        <p>
+          NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH
+          MOJANG OR MICROSOFT.
         </p>
       </div>
     </main>

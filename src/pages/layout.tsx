@@ -3,7 +3,7 @@ import { useGlobal } from "@/context/Global/context";
 import Link from "next/link";
 
 export default function Layout({ children }: any) {
-  const { setCursorItem, userId, setOptions, resetGame } = useGlobal();
+  const { setCursorItem, setOptions, resetGame } = useGlobal();
   // const [isPlaying, setIsPlaying] = useState(false);
   // const audioToPlay = useRef<HTMLAudioElement>();
   // const playMusic = () => {
@@ -33,7 +33,7 @@ export default function Layout({ children }: any) {
                   <MCButton className="flex-1">How To Play</MCButton>
                 </Link>
 
-                <Link className="flex-1" href={`/stats/${userId.toString()}`}>
+                <Link className="flex-1" href="/stats">
                   <MCButton>Stats</MCButton>
                 </Link>
                 {/* <div className="flex flex-1 justify-normal gap-4"> */}

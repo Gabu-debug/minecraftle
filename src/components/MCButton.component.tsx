@@ -1,10 +1,12 @@
+import { PUBLIC_DIR } from "@/constants";
+
 export default function MCButton(props: {
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
 }) {
   const onClickWithSound = () => {
-    const audioToPlay = new Audio("/audio/button_click.wav");
+    const audioToPlay = new Audio(PUBLIC_DIR + "/audio/button_click.wav");
     audioToPlay.play();
     if (props.onClick) props.onClick();
   };

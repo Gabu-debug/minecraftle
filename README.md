@@ -2,18 +2,23 @@
 
 A daily puzzle game fusing Wordle and Minecraft crafting recipes built with Next.js.
 
-[Play Minecraftle](https://minecraftle.zachmanson.com)
+[Play this version](https://gabu-debug.github.io/minecraftle/)
 
-## Setting Up
+Unofficial modified copy of [zachpmanson/minecraftle](https://github.com/zachpmanson/minecraftle), made in December 2026 from commit ae9b32781f0d.
 
-1. Clone the repo
-2. `npm install`
-3. `npx prisma db generate`
-4. Install postgres, create a database
-5. `cp .env.example .env`
-6. Update database login string
-7. `npx db prisma`
-8. `npm run dev`
+## Changes from the original
+
+- Static site for GitHub Pages: the server, the Postgres database and the global ranking are gone.
+- Statistics are kept in the browser (localStorage).
+- The original's Google Analytics, music file and import scripts are removed.
+
+## Building
+
+Run "npm install", then "npm run build". The site is written to "out/"; the GitHub Actions workflow publishes it to GitHub Pages on every push to master.
+
+## License
+
+AGPL-3.0, like the original: see [LICENSE](LICENSE). Not an official Minecraft product; not approved by or associated with Mojang or Microsoft. Minecraft textures belong to Mojang.
 
 ## Original Creators
 
