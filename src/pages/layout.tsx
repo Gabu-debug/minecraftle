@@ -69,6 +69,17 @@ export default function Layout({ children }: any) {
           </nav>
         </header>
         <main>{children}</main>
+        <footer className="text-center text-sm text-gray-300 pb-4">
+          <p>
+            Original game:{" "}
+            <a className="underline" href="https://github.com/zachpmanson/minecraftle">
+              Minecraftle
+            </a>{" "}
+            by <a className="underline" href="https://zachmanson.com">Zach Manson</a>, Harrison Oates, Tamura Boog and
+            Ivan Sossa.
+          </p>
+          <p>Unofficial copy, not affiliated with the authors, Mojang or Microsoft.</p>
+        </footer>
       </div>
     </div>
   );
