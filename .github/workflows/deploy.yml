@@ -1,18 +1,37 @@
-name: deployment
+name: Deploy to GitHub Pages
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-
+    branches: [master]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
 jobs:
-  migrate:
+  deploy:
     runs-on: ubuntu-latest
-    environment: production
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v2
-      - run: npm install
-      - name: Run migrations on prod
-        run: npm run migrate
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Convert to a static site (first run only)
+        if: hashFiles('convert.py') != ''
+        run: |
+          python3 convert.py
+          npm install --package-lock-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Convert to a static site for GitHub Pages"
+          git push
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: pages
+        uses: actions/deploy-pages@v5
